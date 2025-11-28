@@ -11,6 +11,17 @@ export default defineConfig({
     vue(),
     legacy()
   ],
+  server: {
+    proxy: {
+      '/api': {
+        target: 'https://rickandmortyapi.com', // servidor real
+        changeOrigin: true,
+        secure: false,
+        // opcional: solo por claridad, cómo reescribimos la ruta
+        rewrite: (path) => path.replace(/^\/api/, '/api'),
+      }
+    }
+  },
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
