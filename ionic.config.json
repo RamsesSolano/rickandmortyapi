@@ -1,0 +1,7 @@
+{
+  "name": "rickandmortyapi",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "vue-vite"
+}
